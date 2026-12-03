@@ -25,15 +25,6 @@ opt.undofile = true
 opt.updatetime = 250
 opt.timeoutlen = 300
 
-opt.scrolloff = 8
-opt.sidescrolloff = 8
 opt.signcolumn = "yes"
-opt.list = true
-opt.listchars = {
-  tab = "» ",
-  trail = "·",
-  extends = "›",
-  precedes = "‹",
-}
 opt.wrap = false
 opt.linebreak = true

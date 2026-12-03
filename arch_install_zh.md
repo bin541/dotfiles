@@ -2,23 +2,22 @@
 
 - 平台：笔记本电脑
 - 架构：x86_64
-- 固件：UEFI
-- 硬盘：SSD
-- 安全：TPM2.0
+- 固件：uefi
+- 硬盘：ssd
 - 引导：systemd-boot
 - 内核：linux
 
 ## 0.准备
 [下载](https://archlinux.org/download/)archlinux镜像文件
 
-校验哈希值
+校验文件哈希值
 ```sh
 sha256 archlinux-2027.1.1-x86_64.iso
 ```
 
-制作安装u盘，[Ventoy](https://www.ventoy.net)
+使用 [Ventoy](https://www.ventoy.net) 制作安装u盘
 
-进入UEFI关闭安全启动以进入设定模式，并清除原有密钥
+进入uefi关闭安全启动以进入设定模式，并清除原有密钥
 
 从u盘启动
 
@@ -40,7 +39,7 @@ echo 'Server = https://mirrors.aliyun.com/archlinux/$repo/os/$arch' > /etc/pacma
 
 更新本地仓库元数据并更新archlinux-keyring软件包
 ```sh
-pacman -Syyu archlinux-keyring
+pacman -Syy archlinux-keyring
 ``` 
 
 ## 1.分区与加密
@@ -84,6 +83,7 @@ fallocate -l 16G /mnt/swapfile
 chmod 600 /mnt/swapfile
 mkswap /mnt/swapfile
 swapon /mnt/swapfile
+swapon --show
 ```
 
 ## 3.安装基本系统

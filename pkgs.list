@@ -1,6 +1,5 @@
 amd-ucode
 android-file-transfer
-archlinuxcn-keyring
 base
 base-devel
 bash-completion
@@ -23,14 +22,15 @@ fcitx5-configtool
 ffmpegthumbnailer
 flatpak
 foot
+gamemode
 git
-gocryptfs
 grim
 i3status-rust
 inetutils
 keyd
 less
 lf
+libguestfs
 libnotify
 librewolf
 libvirt
@@ -45,6 +45,7 @@ mpd
 mpd-mpris
 mpv
 ncmpcpp
+neomutt
 neovim
 networkmanager
 newsboat
@@ -55,11 +56,12 @@ ollama-vulkan
 openai-codex
 openssh
 ouch
-payload-dumper-go
 pipewire-pulse
 poppler
+qalculate-gtk
 qemu-base
 qt6ct
+river
 rocm-smi-lib
 rsync
 sbctl
@@ -74,6 +76,7 @@ swayimg
 swaylock
 swtpm
 tree
+tree-sitter-cli
 ttf-nerd-fonts-symbols-mono
 ttyper
 ufw
@@ -90,4 +93,5 @@ wob
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 xdg-user-dirs
+xorg-xwayland
 zbar

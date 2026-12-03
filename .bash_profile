@@ -1,7 +1,9 @@
 # ~/.bash_profile
 
+# use vulkan start sway
 #export WLR_RENDERER=vulkan
 
+# start sway
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 
 if [ "$(tty)" = "/dev/tty1" ]; then

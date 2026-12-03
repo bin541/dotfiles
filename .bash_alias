@@ -5,24 +5,20 @@ alias grep='grep --color=auto'
 
 alias vim='nvim'
 
-alias gb="git branch"
 alias gs="git status"
 alias gl="git log --graph --all --abbrev-commit"
 alias ga="git add"
 alias gm="git commit -m"
 alias gp="git push"
 alias gr="git reset HEAD~1"
-alias gpf="git push origin -f"
 
 alias c="clear"
-alias pro="cd /home/rix/pro && ls -la"
-alias dot="cd /home/rix/pro/dot/ && ls -la"
+alias pro="cd ~/pro/ && ls -la"
+alias dot="cd ~/pro/dot/ && ls -la"
 alias ll="ls -l"
 alias sb="source .bashrc"
 
-alias gpt="ollama run gpt-oss:20b-cpu"
-alias sgpt="ollama stop gpt-oss:20b-cpu"
-alias qwen="ollama run qwen3.5:9b"
-alias sqwen="ollama stop qwen3.5:9b"
+alias gptr="ollama run gpt-oss:20b"
+alias gpts="ollama stop gpt-oss:20b"
 
 alias os="fastfetch"
