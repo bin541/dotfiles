@@ -4,14 +4,13 @@
 - Architecture: x86_64
 - Firmware: UEFI
 - Drive: SSD
-- Security: TPM 2.0
 - Boot: systemd-boot
 - Kernel: linux
 
 ## 0. Preparation
 [Download](https://archlinux.org/download/) the Arch Linux image file.
 
-Verify the hash value:
+Verify the file hash:
 ```sh
 sha256 archlinux-2027.1.1-x86_64.iso
 ```
@@ -40,7 +39,7 @@ echo 'Server = https://mirrors.aliyun.com/archlinux/$repo/os/$arch' > /etc/pacma
 
 Update the local repository metadata and update the archlinux-keyring package:
 ```sh
-pacman -Syyu archlinux-keyring
+pacman -Syy archlinux-keyring
 ``` 
 
 ## 1. Partitioning and Encryption
@@ -84,6 +83,7 @@ fallocate -l 16G /mnt/swapfile
 chmod 600 /mnt/swapfile
 mkswap /mnt/swapfile
 swapon /mnt/swapfile
+swapon --show
 ```
 
 ## 3. Install the Base System
