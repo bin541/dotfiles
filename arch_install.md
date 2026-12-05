@@ -17,11 +17,7 @@ sha256 archlinux-2027.1.1-x86_64.iso
 
 Create an installation USB drive with [Ventoy](https://www.ventoy.net).
 
-Enter UEFI, disable Secure Boot to enter Setup Mode, and clear existing keys.
-
-Boot from the USB drive.
-
-Connect an Ethernet cable to use the wired network.
+Enter UEFI, disable Secure Boot, enter Setup Mode, and clear existing keys.
 
 Use iwctl to connect to a wireless network:
 ```sh
@@ -32,7 +28,12 @@ iwctl
     [iwd]# station DEVICE connect SSID
 ```
 
-Since I am in Mainland China, I use the Alibaba Cloud mirror to speed up the download:
+Set the time zone for your region:
+```sh
+timedatectl set-timezone Asia/Shanghai
+```
+
+Use an appropriate download mirror for your region to speed up downloads:
 ```sh
 echo 'Server = https://mirrors.aliyun.com/archlinux/$repo/os/$arch' > /etc/pacman.d/mirrorlist
 ```
@@ -48,7 +49,7 @@ Partition:
 cfdisk /dev/nvme0n1
 ```
 
-Encrypt the nvme0n1p2 partition and open the encrypted partition. Choose a complex passphrase. The encrypted nvme0n1p2 partition will be mapped to /dev/cryptroot:
+Set a passphrase to encrypt the nvme0n1p2 partition and open it for decryption. The encrypted nvme0n1p2 partition will be mapped to /dev/cryptroot:
 ```sh
 cryptsetup luksFormat /dev/nvme0n1p2 
 cryptsetup open /dev/nvme0n1p2 cryptroot
@@ -77,7 +78,7 @@ nvme0n1
 ```
 
 ## 2. Swap File
-Create a swap file, choosing a size based on your physical RAM capacity (e.g., 16G):
+Create a swap file, choosing a size based on your physical RAM capacity:
 ```sh
 fallocate -l 16G /mnt/swapfile
 chmod 600 /mnt/swapfile
@@ -87,7 +88,7 @@ swapon --show
 ```
 
 ## 3. Install the Base System
-- Install CPU microcode: intel-ucode or amd-ucode. You do not need to install microcode in a virtual machine.
+- Install CPU microcode: intel-ucode or amd-ucode. Microcode is not required in a virtual machine.
 - linux-firmware contains firmware for all platforms. If you know the specific firmware packages your computer needs, you can install them individually, e.g., linux-firmware-amdgpu / linux-firmware-intel / ...
 ```sh
 pacstrap -K /mnt base base-devel linux amd-ucode linux-firmware sbctl vim bash-completion ufw networkmanager bluez
@@ -103,13 +104,13 @@ genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
-Synchronize the hardware clock. I use the Asia/Shanghai time zone:
+Synchronize the hardware clock:
 ```sh
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 hwclock --systohc
 ```
 
-Hostname:
+Create the hostname:
 ```sh
 echo 'myarchlinux' > /etc/hostname
 ``` 
@@ -122,7 +123,7 @@ vim /etc/hosts
 +127.0.1.1 myarchlinux.localdomain myarchlinux
 ``` 
 
-Localization:
+Set the language:
 ```sh
 vim /etc/locale.gen
 -#en_US.UTF-8 UTF-8
@@ -141,7 +142,7 @@ visudo
 ```
 
 ## 5. Bootloader
-*Alternatively, use a [Unified Kernel Image (UKI)](https://wiki.archlinux.org/title/Unified_kernel_image) to boot the kernel directly from UEFI.*
+*You can also use a [Unified Kernel Image (UKI)](https://wiki.archlinux.org/title/Unified_kernel_image) to boot the kernel directly from UEFI.*
 
 Install systemd-boot and create the loader.conf file:
 ```sh
@@ -187,7 +188,7 @@ mkinitcpio -P
 ```
 
 ## 7. Secure Boot
-Ensure that Secure Boot is disabled to enter Setup Mode and the existing keys have been cleared. You will need to enable Secure Boot in your UEFI settings after rebooting the system.
+Create Secure Boot keys and sign the boot files:
 ```sh
 sbctl status
 sbctl create-keys
@@ -197,8 +198,8 @@ sbctl sign -s /boot/EFI/BOOT/BOOTX64.EFI
 sbctl sign -s /boot/EFI/systemd/systemd-bootx64.efi
 ```
 
-## 8. TPM Trusted Platform Module
-Bind the TPM chip; you will need to enter the encryption passphrase you created:
+## 8. TPM Trusted Platform Module (Run in the Installed System)
+Bind the TPM chip:
 ```sh
 systemd-cryptenroll --wipe-slot=tpm2 /dev/nvme0n1p2
 systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p2
@@ -210,8 +211,19 @@ Enable the firewall, network, Bluetooth, and time synchronization services to st
 systemctl enable ufw NetworkManager bluetooth systemd-timesyncd
 ```
 
+## 10. Reboot into the Installed System
+```sh
+# Exit arch-chroot
+exit
+
+# Unplug the USB drive
+
+# Reboot the system
+reboot
+```
+
 ## dotfiles
-*If you use my dotfiles, you need to install some additional software.*
+*If you use my dotfiles, some additional software is required.*
 ```sh
 pacman -S git
 
@@ -229,20 +241,8 @@ stow --adopt -t ~ .
 stow -D -t ~ .
 
 # Enable system-level services on boot
-systemctl enable keyd 
+systemctl enable keyd ollama
 
 # Enable user-level services on boot
 systemctl --user enable --now mpd mpd-mpris
-```
-
-## 10. Complete
-```sh
-# Exit arch-chroot
-exit
-
-# Unplug the USB drive
-
-# Reboot / Power off
-reboot
-poweroff
 ```

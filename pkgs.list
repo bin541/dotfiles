@@ -30,7 +30,6 @@ inetutils
 keyd
 less
 lf
-libguestfs
 libnotify
 librewolf
 libvirt
@@ -58,10 +57,9 @@ openssh
 ouch
 pipewire-pulse
 poppler
-qalculate-gtk
 qemu-base
 qt6ct
-river
+river-classic
 rocm-smi-lib
 rsync
 sbctl

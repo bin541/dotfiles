@@ -17,11 +17,7 @@ sha256 archlinux-2027.1.1-x86_64.iso
 
 使用 [Ventoy](https://www.ventoy.net) 制作安装u盘
 
-进入uefi关闭安全启动以进入设定模式，并清除原有密钥
-
-从u盘启动
-
-插入网线使用有线网络
+进入uefi关闭安全启动并进入设定模式，同时清除原有密钥
 
 使用iwctl连接无线网络
 ```sh
@@ -32,7 +28,12 @@ iwctl
     [iwd]# station DEVICE connect SSID
 ```
 
-我在中国大陆，使用阿里云镜像加速下载
+设置自身所在地区时区
+```sh
+timedatectl set-timezone Asia/Shanghai 
+```
+
+使用自身所在地区合适的下载镜像加速下载
 ```sh
 echo 'Server = https://mirrors.aliyun.com/archlinux/$repo/os/$arch' > /etc/pacman.d/mirrorlist
 ```
@@ -48,7 +49,7 @@ pacman -Syy archlinux-keyring
 cfdisk /dev/nvme0n1
 ```
 
-加密nvme0n1p2分区并打开该加密分区，想一个复杂密码，加密的nvme0n1p2分区将被映射至/dev/cryptroot
+设置密码加密nvme0n1p2分区并解密打开，加密的nvme0n1p2分区将被映射至/dev/cryptroot
 ```sh
 cryptsetup luksFormat /dev/nvme0n1p2 
 cryptsetup open /dev/nvme0n1p2 cryptroot
@@ -77,7 +78,7 @@ nvme0n1
 ```
 
 ## 2.交换文件
-创建交换文件，根据物理内存容量选择大小，如16g
+创建交换文件，根据物理内存容量选择大小
 ```sh
 fallocate -l 16G /mnt/swapfile
 chmod 600 /mnt/swapfile
@@ -87,8 +88,8 @@ swapon --show
 ```
 
 ## 3.安装基本系统
-- 安装处理器微码，intel-ucode或amd-ucode，在虚拟机中则不用安装微码
-- linux-firmware包含所有平台固件，如你清楚自己电脑所需的详细固件包可单独安装，如：linux-firmware-amdgpu / linux-firmware-intel / ...
+- 安装处理器微码，intel-ucode或amd-ucode，虚拟机中无需安装微码
+- linux-firmware包含所有平台固件，如果清楚自己电脑所需的详细固件包可单独安装，如：linux-firmware-amdgpu / linux-firmware-intel / ...
 ```sh
 pacstrap -K /mnt base base-devel linux amd-ucode linux-firmware sbctl vim bash-completion ufw networkmanager bluez
 ``` 
@@ -103,13 +104,13 @@ genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
-同步硬件时钟，我使用亚洲上海时区
+同步硬件时钟
 ```sh
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 hwclock --systohc
 ```
 
-主机名
+创建主机名
 ```sh
 echo 'myarchlinux' > /etc/hostname
 ``` 
@@ -122,7 +123,7 @@ vim /etc/hosts
 +127.0.1.1 myarchlinux.localdomain myarchlinux
 ``` 
 
-本地化
+设置语言
 ```sh
 vim /etc/locale.gen
 -#en_US.UTF-8 UTF-8
@@ -141,7 +142,7 @@ visudo
 ```
 
 ## 5.引导加载程序
-*或使用[统一内核映像UKI](https://wiki.archlinuxcn.org/wiki/%E7%BB%9F%E4%B8%80%E5%86%85%E6%A0%B8%E6%98%A0%E5%83%8F)从UEFI直接启动内核。*  
+*也可使用[统一内核映像UKI](https://wiki.archlinuxcn.org/wiki/%E7%BB%9F%E4%B8%80%E5%86%85%E6%A0%B8%E6%98%A0%E5%83%8F)从UEFI直接启动内核。*  
 安装systemd-boot并创建loader.conf文件
 ```sh
 bootctl install
@@ -187,7 +188,7 @@ mkinitcpio -P
 ```
 
 ## 7.安全启动
-确保已关闭安全启动进入设定模式并清除原有密钥，重启系统后需打开安全启动
+创建安全启动密钥并签名启动文件
 ```sh
 sbctl status
 sbctl create-keys
@@ -197,8 +198,8 @@ sbctl sign -s /boot/EFI/BOOT/BOOTX64.EFI
 sbctl sign -s /boot/EFI/systemd/systemd-bootx64.efi
 ```
 
-## 8.TPM 可信平台模块
-绑定TPM芯片，需要输入创建的加密密码
+## 8.TPM 可信平台模块 (需在安装完成的系统中执行)
+绑定TPM芯片
 ```sh
 systemd-cryptenroll --wipe-slot=tpm2 /dev/nvme0n1p2
 systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p2
@@ -210,8 +211,19 @@ systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p2
 systemctl enable ufw NetworkManager bluetooth systemd-timesyncd
 ```
 
+## 10.重启进入安装完成的系统
+```sh
+# 退出arch-chroot
+exit
+
+# 拔出u盘
+
+# 重启系统
+reboot
+```
+
 ## dotfiles
-*如果你使用我的dotfiles，你需要补充一些软件*
+*如果使用我的dotfiles，需补充一些软件*
 ```sh
 pacman -S git
 
@@ -229,20 +241,8 @@ stow --adopt -t ~ .
 stow -D -t ~ .
 
 # 系统级服务开机自启动
-systemctl enable keyd 
+systemctl enable keyd ollama
 
 # 用户级服务开机自启动
 systemctl --user enable --now mpd mpd-mpris
-```
-
-## 10.完成
-```sh
-# 退出arch-chroot
-exit
-
-# 拔出u盘
-
-# 重启/关机
-reboot
-poweroff
 ```
