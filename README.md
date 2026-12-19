@@ -25,7 +25,6 @@ cat pkgs.list | less
 
 | | |
 |:---|:---|
-| Operating system | Arch Linux |
 | Script interpreter | bash |
 | Display protocol | wayland |
 | Desktop environment | sway |
@@ -37,31 +36,30 @@ cat pkgs.list | less
 | Audio service | pipewire |
 | Audio management | wiremix |
 | Bluetooth management | bluetui |
-| Screen backlight control | brightnessctl  -  ddcutil |
-| Screenshot | grim  -  slurp |
+| Screen backlight control | brightnessctl |
+| Screenshot | grim + slurp |
 | Progress bar | wob |
-| Notifications | mako  -  libnotify |
+| Notifications | mako + libnotify |
 | System monitoring | btop |
 | Network management | networkmanager |
 | Firewall | ufw |
-| Browser | librewolf  -  w3m |
+| Browser | librewolf + w3m |
 | RSS subscription | newsboat |
-| Music player | ncmpcpp  -  mpc  -  mpd |
+| Music player | ncmpcpp + mpd |
 | Video player | mpv |
 | Image viewing | swayimg |
 | Screen recording | wf-recorder |
-| Virtualization | libvirt  -  qemu-base  -  virt-manager |
+| Virtualization | libvirt + qemu-base + virt-manager |
 | Keyboard mapping | keyd |
-| Fonts | noto-fonts-cjk  -  ttf-nerd-fonts-symbols-mono |
+| Fonts | noto-fonts-cjk + ttf-nerd-fonts-symbols-mono |
 | Local AI | ollama |
 | AI agent | openai-codex |
 | Configuration file management | stow |
 | File sync | rsync |
-| Android debugging | android-tools  -  scrcpy |
+| Android debugging | android-tools |
 | Android file transfer | android-file-transfer |
 | Code management | git |
 | File compression and extraction | ouch |
-| Power management | tlp |
 | Clipboard | wl-clipboard |
 | Secure Boot | sbctl |
 | Wallpaper | swaybg |
