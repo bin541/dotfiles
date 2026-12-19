@@ -1,4 +1,5 @@
 # dotfiles gitignore
+# @author bin
 
 * 
 
@@ -7,13 +8,11 @@
 !README_zh.md
 !arch_install.md
 !arch_install_zh.md
-!pkgs.list
 
 !.gitignore
 !.bash_profile
 !.bashrc
 !.bash_alias
-!.gtkrc-2.0
 
 !/img/
 !/img/scs-full-2026-08-31-10-01-11.png
@@ -25,9 +24,6 @@
 !.ssh/config
 
 !.config/
-
-!.config/mimeapps.list
-!.config/user-dirs.dirs
 
 !.config/mpd/
 !.config/mpd/mpd.conf
@@ -64,12 +60,9 @@
 !.config/nvim/lua/config
 !.config/nvim/lua/config/autocmds.lua
 !.config/nvim/lua/config/keymaps.lua
-!.config/nvim/lua/config/lsp.lua
 !.config/nvim/lua/config/options.lua
-!.config/nvim/lua/config/treesitter.lua
 !.config/nvim/lua/plugins
 !.config/nvim/lua/plugins/completion.lua
-!.config/nvim/lua/plugins/treesitter.lua
 
 !.config/sway/
 !.config/sway/bar
@@ -94,26 +87,14 @@
 !.config/btop/
 !.config/btop/btop.conf
 
-!.config/gtk-3.0/
-!.config/gtk-3.0/settings.ini
-!.config/gtk-4.0/
-!.config/gtk-4.0/settings.ini
-
-!.config/qt6ct/
-!.config/qt6ct/qt6ct.conf
-
-!.config/xsettingsd/
-!.config/xsettingsd/xsettingsd.conf
-
 !/etc/
 !/etc/keyd/
 !/etc/keyd/default.conf
 !/etc/systemd/
 !/etc/systemd/logind.conf.d/
 !/etc/systemd/logind.conf.d/logind_custom.conf
-
-!/etc/tlp.d/
-!/etc/tlp.d/tlp_custom.conf
+!/etc/systemd/ollama.service.d/
+!/etc/systemd/ollama.service.d/ollama_custom.conf
 
 !/boot/
 !/boot/loader/

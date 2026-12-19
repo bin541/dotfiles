@@ -1,3 +1,5 @@
+# @author bin
+
 input type:keyboard {
     xkb_layout   us
     repeat_delay 300

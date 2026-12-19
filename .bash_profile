@@ -1,4 +1,5 @@
 # ~/.bash_profile
+# @author bin
 
 # use vulkan start sway
 #export WLR_RENDERER=vulkan

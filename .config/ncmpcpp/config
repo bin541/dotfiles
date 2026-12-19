@@ -1,4 +1,5 @@
 # standard color: black,red,green,yellow,blue,magenta,cyan,white
+# @author bin
 
 mpd_host = "localhost"
 mpd_port = "6600"

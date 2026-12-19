@@ -1,3 +1,5 @@
+# @author bin
+
 bindsym $mod+return  exec $term
 bindsym $mod+Shift+q kill
 bindsym $mod+d       exec $menu
@@ -26,7 +28,6 @@ bindsym $mod+Shift+minus move scratchpad
 
 bindsym $mod+space       floating toggle
 bindsym $mod+Shift+space focus mode_toggle
-
 bindsym $mod+b splith
 bindsym $mod+v splitv
 # bindsym $mod+s layout stacking

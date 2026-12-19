@@ -1,24 +1,22 @@
 # ~/.bash_alias
+# @author bin
 
 alias ls='ls --color=auto'
+alias ll="ls -l"
 alias grep='grep --color=auto'
-
-alias vim='nvim'
+alias pro="cd ~/pro/ && ls -la"
+alias dot="cd ~/pro/dot/ && ls -la"
+alias sb="source .bashrc"
+alias c="clear"
 
 alias gs="git status"
 alias gl="git log --graph --all --abbrev-commit"
 alias ga="git add"
-alias gm="git commit -m"
+alias gc="git commit -m"
 alias gp="git push"
 alias gr="git reset HEAD~1"
 
-alias c="clear"
-alias pro="cd ~/pro/ && ls -la"
-alias dot="cd ~/pro/dot/ && ls -la"
-alias ll="ls -l"
-alias sb="source .bashrc"
-
 alias gptr="ollama run gpt-oss:20b"
 alias gpts="ollama stop gpt-oss:20b"
-
-alias os="fastfetch"
+alias gemmar="ollama run gemma4:26b"
+alias gemmas="ollama stop gemma4:26b"

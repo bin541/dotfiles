@@ -1,3 +1,5 @@
+# @author bin
+
 mode "resize" {
     bindsym $left resize shrink width 20px
     bindsym $down resize grow height 20px

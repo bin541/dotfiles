@@ -1,3 +1,5 @@
+# @author bin
+
 exec fcitx5 -d
 
 exec mpris-proxy

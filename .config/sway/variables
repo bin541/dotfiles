@@ -1,3 +1,5 @@
+# @author bin
+
 set $mod     Mod4
 set $term    foot
 set $menu    wmenu-run -N "#000000" -S "#ffffff" -s "#000000"

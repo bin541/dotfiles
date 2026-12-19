@@ -1,14 +1,23 @@
-# icons ttf-nerd-fonts-symbols-mono 
+# icons ttf-nerd-fonts-symbols-mono
+# @author bin
 
-di                  
-fi                  
 ln                  
 or                  
+tw                  
+ow                  
+st                  
+di                  
+pi                  󰟥
+so                  󰐧
+cd                  󰆍
+bd                  󰋊
+
+# keep filename/extension matching for setuid/setgid files
+su
+sg
+
 ex                  
-pi                  󰈲
-so                  󰒄
-bd                  󰟟
-cd                  󰟟
+fi                  
 
 ~/.bashrc           
 ~/.bash_profile     
@@ -17,6 +26,11 @@ cd                  󰟟
 ~/.gnupg            󰌋
 ~/.ssh              󰌋
 ~/.gitconfig        󰊢
+
+*.gitignore         
+*Makefile           
+*Dockerfile         
+*LICENSE            
 
 *.gpg               󰌋
 *.pgp               󰌋
@@ -30,11 +44,11 @@ cd                  󰟟
 *.cpp               
 *.hpp               
 *.rs                
-*.go                
+*.go                
 *.py                
 *.pyc               󰆧
 *.js                
-*.jsx               
+*.jsx               
 *.ts                
 *.tsx               
 *.html              
@@ -47,6 +61,11 @@ cd                  󰟟
 *.rb                
 *.swift             
 *.kt                
+*.sh                
+*.bash              
+*.ps1               
+*.nix               
+*.cs                󰌛
 
 *.json              
 *.xml               󰗀
@@ -55,14 +74,18 @@ cd                  󰟟
 *.toml              
 *.ini               
 *.conf              
+*.mk                
 *.sql               
 *.db                
-*.sqlit             
+*.sqlite            
+*.sqlite3           
 
 *.jpg               
 *.jpeg              
 *.png               
 *.gif               
+*.bmp               
+*.tiff              
 *.svg               󰜡
 *.webp              
 *.ico               
@@ -71,11 +94,18 @@ cd                  󰟟
 *.flac              󰎆
 *.m4a               󰎆
 *.ogg               󰎆
+*.aac               󰎆
+*.opus              󰎆
 *.mp4               
 *.mkv               
 *.avi               
 *.mov               
 *.webm              
+*.flv               
+*.wmv               
+*.m4v               
+*.mpg               
+*.mpeg              
 
 *.txt               
 *.md                
@@ -96,8 +126,9 @@ cd                  󰟟
 *.rar               
 *.7z                
 *.tgz               
+*.zst               
+*.jar               
 *.iso               󰗮
 *.img               󰋊
 
 *.apk               
-*.pkg.tar.zst       

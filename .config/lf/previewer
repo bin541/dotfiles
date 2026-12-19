@@ -1,5 +1,6 @@
 #!/bin/sh
 # Dependencies: chafa, file, coreutils, poppler, ffmpegthumbnailer
+# @author bin
 
 file=${1-}
 w=${2:-80}

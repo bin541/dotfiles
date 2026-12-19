@@ -1,3 +1,5 @@
+-- @author bin --
+
 local map = vim.keymap.set
 
 map('n', '<F2>', '<cmd>set number! relativenumber!<CR>', { silent = true, desc = "Toggle Line Numbers" })
