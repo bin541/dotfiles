@@ -69,7 +69,6 @@ ttf-nerd-fonts-symbols-mono
 ttyper
 ufw
 usbutils
-vim
 virt-manager
 vulkan-radeon
 w3m
@@ -79,6 +78,7 @@ wiremix
 wl-clipboard
 wmenu
 wob
+xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 xdg-user-dirs
 xorg-xwayland

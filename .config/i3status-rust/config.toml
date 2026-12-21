@@ -8,6 +8,7 @@ separator = " "
 icons = "material-nf"
 
 [icons.overrides]
+music = "󰎆"
 uptime = "󱡧"
 thermometer = ""
 cpu = ""
@@ -27,11 +28,9 @@ driver = "sway_ipc"
 format = "[$title.str(max_w:40)]|"
 
 [[block]]
-block = "custom"
-format = "[󰎆$text.pango-str()]"
-command = "sh -c 's=$(mpc --format \"[[%title% - ]%artist%]|[%name%]\" current); [ -n \"$s\" ] && { [ ${#s} -gt 20 ] && echo \"${s:0:20}\" || echo \"$s\"; }'"
-hide_when_empty = true
-interval = 5
+block = "music"
+player = "mpd"
+format = "[$icon$combo.str(max_w:20)]|"
 
 [[block]]
 block = "battery"
@@ -53,7 +52,9 @@ format = "[$icon$text]"
 
 [[block]]
 block = "temperature"
+chip = "k10temp-pci-00c3"
 format = "[$icon$max]"
+inputs = ["Tctl"]
 
 [[block]]
 block = "cpu"
@@ -65,7 +66,7 @@ format = "[$icon$mem_used_percents]"
 
 [[block]]
 block = "disk_space"
-format = "[$icon$free]"
+format = "[$icon$available.eng(w:3)]"
 
 [[block]]
 block = "sound"
@@ -126,7 +127,7 @@ block = "net"
 device = "^(wl|wlan).*"
 format = "[$icon{$signal_strength}]"
 inactive_format = ""
-interval = 5
+interval = 10
 
 [[block]]
 block = "net"
