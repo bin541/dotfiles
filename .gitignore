@@ -24,6 +24,10 @@
 !.ssh/
 !.ssh/config
 
+!.local/
+!.local/bin/
+!.local/bin/ncmpcpp
+
 !.config/
 
 !.config/mpd/

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# @author bin
+
+set -euo pipefail
+
+cleanup() {
+    local status=$?
+
+    trap - EXIT
+    systemctl --user stop mpd.service mpd-mpris.service || true
+
+    exit "$status"
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+systemctl --user start mpd.service mpd-mpris.service
+
+/usr/bin/ncmpcpp "$@"
